@@ -19,4 +19,9 @@ export const EMAIL = 'rochainnovationsllc@gmail.com';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597311747542';
 export const WARRANTY_URL = 'https://warranty.impactlabsfl.com';
 
-export const HOURS_NOTE = 'Store hours will be posted here soon.';
+export const HOURS_LINES = [
+  'Mon–Thu 10 AM–8 PM',
+  'Fri–Sat 10 AM–9 PM',
+  'Sun 11 AM–7 PM',
+] as const;
+export const HOURS_HOLIDAY_NOTE = 'Holiday hours may vary.';

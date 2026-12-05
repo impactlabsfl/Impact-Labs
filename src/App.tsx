@@ -28,7 +28,8 @@ import {
   ADDRESS_STREET,
   EMAIL,
   FACEBOOK_URL,
-  HOURS_NOTE,
+  HOURS_HOLIDAY_NOTE,
+  HOURS_LINES,
   LOCATION_NAME,
   MAPS_URL,
   PHONE_DISPLAY,
@@ -145,7 +146,7 @@ export default function App() {
     {
       name: 'Impact Labs Massage Gun',
       category: 'Percussion Massager',
-      price: '$399.00',
+      price: '$399.99',
       image: '/assets/images/massage-gun-1.jpg',
       badge: 'FLAGSHIP',
     },
@@ -594,7 +595,12 @@ export default function App() {
                   </div>
                   <div>
                     <h4 className="font-black text-sm">Hours</h4>
-                    <p className="text-xs text-white/35 mt-1">{HOURS_NOTE}</p>
+                    <ul className="mt-1 space-y-0.5 text-xs text-white/35">
+                      {HOURS_LINES.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-1 text-xs text-white/30">{HOURS_HOLIDAY_NOTE}</p>
                   </div>
                 </div>
 

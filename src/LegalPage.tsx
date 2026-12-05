@@ -176,8 +176,8 @@ function TermsBody() {
       <h2>In-store visits</h2>
       <p>
         You are welcome to visit our stand at The Florida Mall in Orlando for product demos and
-        in-person purchases. Walk-ins are welcome when the kiosk is open. Store hours will be posted
-        on the site when they are confirmed. Mall rules and hours also apply.
+        in-person purchases. Walk-ins are welcome during mall hours: Monday–Thursday 10 AM–8 PM, Friday–Saturday
+        10 AM–9 PM, and Sunday 11 AM–7 PM. Holiday hours may vary. Mall rules also apply.
       </p>
 
       <h2>Orders and prices</h2>

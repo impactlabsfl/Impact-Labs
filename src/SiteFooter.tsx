@@ -1,7 +1,8 @@
 import {
   EMAIL,
   FACEBOOK_URL,
-  HOURS_NOTE,
+  HOURS_HOLIDAY_NOTE,
+  HOURS_LINES,
   LEGAL_ENTITY,
   LOCATION_NAME,
   ADDRESS_STREET,
@@ -73,10 +74,15 @@ export default function SiteFooter() {
               </a>
             </li>
           </ul>
-          <p className="mt-5 text-white/35">
-            <span className="font-semibold text-white/50">Hours: </span>
-            {HOURS_NOTE}
-          </p>
+          <div className="mt-5 text-white/35">
+            <p className="font-semibold text-white/50">Hours</p>
+            <ul className="mt-1 space-y-0.5">
+              {HOURS_LINES.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <p className="mt-1 text-white/30">{HOURS_HOLIDAY_NOTE}</p>
+          </div>
         </div>
 
         <div className="text-xs text-white/45">
