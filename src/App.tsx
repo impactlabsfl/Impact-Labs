@@ -17,21 +17,35 @@ import {
   ArrowRight,
   Target,
   Heart,
+  Mail,
+  Clock,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import CustomerReviews from './CustomerReviews';
-
-const WARRANTY_URL = 'https://warranty.impactlabsfl.com';
+import SiteFooter from './SiteFooter';
+import {
+  ADDRESS_CITY_LINE,
+  ADDRESS_STREET,
+  EMAIL,
+  FACEBOOK_URL,
+  HOURS_NOTE,
+  LOCATION_NAME,
+  MAPS_URL,
+  PHONE_DISPLAY,
+  PHONE_E164,
+  WARRANTY_URL,
+  WHATSAPP_URL,
+} from './site';
 
 /* ─── Announcement Bar ─── */
 function AnnouncementBar() {
   return (
     <div className="relative overflow-hidden bg-black py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.28em] text-white/80">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-hidow-blue/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-blue/20 to-transparent" />
       <span className="relative">
-        <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-hidow-blue animate-pulse" />
-        Recovery &amp; Wellness Technology · Live Demos at Our Orlando Stand
-        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-hidow-blue animate-pulse" />
+        <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-brand-blue animate-pulse" />
+        Impact Labs · The Florida Mall, Orlando · Live demos at our stand
+        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-brand-blue animate-pulse" />
       </span>
     </div>
   );
@@ -70,44 +84,17 @@ function SiteNav() {
         </div>
         <a
           href="/catalog.html"
-          className="group relative overflow-hidden bg-hidow-blue px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,174,239,0.4)]"
+          className="group relative overflow-hidden bg-brand-blue px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,174,239,0.4)]"
           style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%)' }}
         >
           Shop Now
         </a>
       </div>
       <div className="grid grid-cols-2 border-t border-white/10 md:hidden">
-        <a href={WARRANTY_URL} className="flex min-h-12 items-center justify-center px-2 py-2 text-center text-xs font-semibold text-hidow-blue">Warranty / Garantía</a>
-        <a href={`${WARRANTY_URL}/reviews`} className="flex min-h-12 items-center justify-center border-l border-white/10 bg-hidow-blue/10 px-2 py-2 text-center text-xs font-bold text-hidow-blue">Write a review / Dejar reseña</a>
+        <a href={WARRANTY_URL} className="flex min-h-12 items-center justify-center px-2 py-2 text-center text-xs font-semibold text-brand-blue">Warranty / Garantía</a>
+        <a href={`${WARRANTY_URL}/reviews`} className="flex min-h-12 items-center justify-center border-l border-white/10 bg-brand-blue/10 px-2 py-2 text-center text-xs font-bold text-brand-blue">Write a review / Dejar reseña</a>
       </div>
     </nav>
-  );
-}
-
-/* ─── Footer ─── */
-function SiteFooter() {
-  return (
-    <footer className="relative border-t border-white/[0.06] bg-black px-6 py-16">
-      <div className="absolute inset-0 bg-gradient-to-t from-hidow-blue/[0.03] to-transparent" />
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row">
-        <a href="/" className="flex shrink-0 items-center">
-          <img
-            src="/assets/images/impact-labs-logo.png"
-            alt="Impact Labs Recovery & Wellness"
-            className="h-20 w-auto sm:h-24 md:h-28"
-          />
-        </a>
-        <p className="text-xs text-white/30 tracking-wider">
-          &copy; {new Date().getFullYear()} Impact Labs Recovery &amp; Wellness. All rights reserved.
-        </p>
-        <div className="flex gap-6 text-xs text-white/25">
-          <a href={WARRANTY_URL} className="transition-colors hover:text-hidow-blue">Register Warranty</a>
-          <a href="#reviews" className="transition-colors hover:text-hidow-blue">Leave a review</a>
-          <a href="#" className="transition-colors hover:text-hidow-blue">Privacy</a>
-          <a href="#" className="transition-colors hover:text-hidow-blue">Terms</a>
-        </div>
-      </div>
-    </footer>
   );
 }
 
@@ -138,7 +125,7 @@ export default function App() {
       title: 'Real-World Recovery',
       desc: 'From athletes to people who work long shifts, our percussion technology helps reduce soreness and restore comfort so you can keep moving.',
       icon: <Activity size={24} />,
-      accent: 'hidow-blue',
+      accent: 'brand-blue',
     },
     {
       title: 'Performance, Not Just Relaxation',
@@ -179,7 +166,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white font-sans overflow-x-hidden selection:bg-hidow-blue/30">
+    <div className="min-h-screen bg-zinc-950 text-white font-sans overflow-x-hidden selection:bg-brand-blue/30">
       <SiteNav />
 
       {/* ═══════════════════════════════════════════
@@ -196,10 +183,10 @@ export default function App() {
           }}
         />
         {/* Ambient glows */}
-        <div className="absolute -right-60 top-1/3 h-[600px] w-[600px] rounded-full bg-hidow-blue/[0.08] blur-[150px]" />
+        <div className="absolute -right-60 top-1/3 h-[600px] w-[600px] rounded-full bg-brand-blue/[0.08] blur-[150px]" />
         <div className="absolute -left-40 bottom-1/4 h-[400px] w-[400px] rounded-full bg-impact-red/[0.05] blur-[120px]" />
         {/* Vertical accent lines */}
-        <div className="absolute top-0 h-full w-px bg-gradient-to-b from-transparent via-hidow-blue/20 to-transparent" style={{ left: '8%' }} />
+        <div className="absolute top-0 h-full w-px bg-gradient-to-b from-transparent via-brand-blue/20 to-transparent" style={{ left: '8%' }} />
         <div className="absolute top-0 h-full w-px bg-gradient-to-b from-transparent via-white/[0.04] to-transparent" style={{ left: '92%' }} />
 
         <div className="relative max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center pt-40 pb-24 lg:pt-44 lg:pb-32">
@@ -210,8 +197,8 @@ export default function App() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-3 mb-8">
-              <span className="h-px w-10 bg-hidow-blue" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-hidow-blue flex items-center gap-2">
+              <span className="h-px w-10 bg-brand-blue" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-brand-blue flex items-center gap-2">
                 <ShieldCheck size={12} />
                 Recovery &amp; Wellness Technology
               </span>
@@ -222,10 +209,10 @@ export default function App() {
               <br />
               Your{' '}
               <span className="relative inline-block">
-                <span className="relative z-10 bg-gradient-to-r from-hidow-blue via-impact-cyan to-hidow-blue bg-clip-text text-transparent">
+                <span className="relative z-10 bg-gradient-to-r from-brand-blue via-impact-cyan to-brand-blue bg-clip-text text-transparent">
                   Recovery.
                 </span>
-                <span className="absolute -bottom-1 left-0 h-[3px] w-full bg-gradient-to-r from-hidow-blue/60 to-transparent" />
+                <span className="absolute -bottom-1 left-0 h-[3px] w-full bg-gradient-to-r from-brand-blue/60 to-transparent" />
               </span>
             </h1>
 
@@ -243,7 +230,7 @@ export default function App() {
                   transition={{ delay: 0.6 + i * 0.15, duration: 0.5 }}
                   className="flex items-center gap-2 text-sm font-semibold text-white/70"
                 >
-                  <span className="h-[3px] w-[3px] rounded-full bg-hidow-blue" />
+                  <span className="h-[3px] w-[3px] rounded-full bg-brand-blue" />
                   {text}
                 </motion.p>
               ))}
@@ -252,7 +239,7 @@ export default function App() {
             <div className="flex flex-col sm:flex-row gap-4">
               <a
                 href="/catalog.html"
-                className="group/btn relative flex items-center justify-center gap-2.5 overflow-hidden bg-hidow-blue px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,174,239,0.35)]"
+                className="group/btn relative flex items-center justify-center gap-2.5 overflow-hidden bg-brand-blue px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,174,239,0.35)]"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 65%, 95% 100%, 0 100%)' }}
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] transition-transform duration-700 group-hover/btn:translate-x-[100%]" />
@@ -263,7 +250,7 @@ export default function App() {
               </a>
               <a
                 href="#benefits"
-                className="flex items-center justify-center gap-2 border border-white/15 px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-all duration-300 hover:border-hidow-blue/40 hover:text-hidow-blue"
+                className="flex items-center justify-center gap-2 border border-white/15 px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-all duration-300 hover:border-brand-blue/40 hover:text-brand-blue"
               >
                 Learn More
                 <ArrowRight size={14} />
@@ -279,7 +266,7 @@ export default function App() {
             className="relative"
           >
             {/* Dramatic glow behind image */}
-            <div className="absolute -inset-10 bg-hidow-blue/[0.08] blur-[80px] rounded-full" />
+            <div className="absolute -inset-10 bg-brand-blue/[0.08] blur-[80px] rounded-full" />
 
             {/* Image container with angular clip */}
             <div
@@ -294,7 +281,7 @@ export default function App() {
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               {/* Bottom accent */}
-              <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-hidow-blue via-impact-cyan to-transparent" />
+              <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-brand-blue via-impact-cyan to-transparent" />
             </div>
 
             {/* Floating specs badge */}
@@ -304,7 +291,7 @@ export default function App() {
               transition={{ delay: 1, duration: 0.5 }}
               className="absolute -bottom-4 -left-4 border border-white/[0.08] bg-zinc-950/90 backdrop-blur-xl px-5 py-4"
             >
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-hidow-blue mb-1">
+              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-brand-blue mb-1">
                 Pro-grade
               </p>
               <p className="text-lg font-black">6h Battery</p>
@@ -322,7 +309,7 @@ export default function App() {
         >
           <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-white/20">Scroll</span>
           <motion.div
-            className="h-8 w-px bg-gradient-to-b from-hidow-blue/50 to-transparent"
+            className="h-8 w-px bg-gradient-to-b from-brand-blue/50 to-transparent"
             animate={{ scaleY: [1, 1.5, 1] }}
             transition={{ repeat: Infinity, duration: 2 }}
           />
@@ -353,7 +340,7 @@ export default function App() {
       <section id="benefits" className="relative py-24 lg:py-32 px-6 overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 bg-zinc-950" />
-        <div className="absolute right-0 top-1/3 h-[500px] w-[500px] bg-hidow-blue/[0.04] blur-[120px] rounded-full" />
+        <div className="absolute right-0 top-1/3 h-[500px] w-[500px] bg-brand-blue/[0.04] blur-[120px] rounded-full" />
 
         <div className="relative max-w-7xl mx-auto">
           {/* Section header */}
@@ -365,14 +352,14 @@ export default function App() {
             transition={{ duration: 0.7 }}
           >
             <div className="flex items-center gap-3 mb-6">
-              <span className="h-px w-10 bg-hidow-blue" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-hidow-blue">
+              <span className="h-px w-10 bg-brand-blue" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-brand-blue">
                 Why choose us
               </span>
             </div>
             <h2 className="text-4xl lg:text-6xl font-black leading-[0.9]">
               Built for{' '}
-              <span className="italic bg-gradient-to-r from-hidow-blue to-impact-cyan bg-clip-text text-transparent">
+              <span className="italic bg-gradient-to-r from-brand-blue to-impact-cyan bg-clip-text text-transparent">
                 real life.
               </span>
             </h2>
@@ -392,13 +379,13 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.15 }}
                 whileHover={{ y: -6 }}
-                className="group relative overflow-hidden border border-white/[0.06] bg-white/[0.02] p-8 lg:p-10 transition-all duration-500 hover:border-hidow-blue/20 hover:bg-white/[0.04]"
+                className="group relative overflow-hidden border border-white/[0.06] bg-white/[0.02] p-8 lg:p-10 transition-all duration-500 hover:border-brand-blue/20 hover:bg-white/[0.04]"
               >
                 {/* Top line on hover */}
-                <div className="absolute left-0 top-0 z-10 h-[2px] w-0 bg-gradient-to-r from-hidow-blue via-impact-cyan to-hidow-blue transition-all duration-500 group-hover:w-full" />
+                <div className="absolute left-0 top-0 z-10 h-[2px] w-0 bg-gradient-to-r from-brand-blue via-impact-cyan to-brand-blue transition-all duration-500 group-hover:w-full" />
 
                 {/* Icon */}
-                <div className={`mb-8 flex h-14 w-14 items-center justify-center border border-white/[0.08] text-${benefit.accent} transition-all duration-500 group-hover:border-hidow-blue/30 group-hover:shadow-[0_0_25px_rgba(0,174,239,0.1)]`}>
+                <div className={`mb-8 flex h-14 w-14 items-center justify-center border border-white/[0.08] text-${benefit.accent} transition-all duration-500 group-hover:border-brand-blue/30 group-hover:shadow-[0_0_25px_rgba(0,174,239,0.1)]`}>
                   {benefit.icon}
                 </div>
 
@@ -406,7 +393,7 @@ export default function App() {
                 <p className="text-sm text-white/35 leading-relaxed">{benefit.desc}</p>
 
                 {/* Corner accent */}
-                <div className="absolute bottom-0 right-0 h-10 w-10 border-b border-r border-white/[0.04] transition-colors duration-500 group-hover:border-hidow-blue/20" />
+                <div className="absolute bottom-0 right-0 h-10 w-10 border-b border-r border-white/[0.04] transition-colors duration-500 group-hover:border-brand-blue/20" />
               </motion.div>
             ))}
           </div>
@@ -424,7 +411,7 @@ export default function App() {
             backgroundSize: '40px 40px',
           }}
         />
-        <div className="absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 bg-hidow-blue/[0.04] blur-[140px]" />
+        <div className="absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 bg-brand-blue/[0.04] blur-[140px]" />
 
         <div className="relative max-w-7xl mx-auto">
           <motion.div
@@ -448,7 +435,7 @@ export default function App() {
             </div>
             <a
               href="/catalog.html"
-              className="group/link flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 hover:text-hidow-blue"
+              className="group/link flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 hover:text-brand-blue"
             >
               View full catalog
               <ChevronRight size={14} className="transition-transform duration-300 group-hover/link:translate-x-1" />
@@ -466,7 +453,7 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.12 }}
                 whileHover="hover"
-                className="group relative overflow-hidden border border-white/[0.06] bg-white/[0.02] transition-all duration-500 hover:border-hidow-blue/30"
+                className="group relative overflow-hidden border border-white/[0.06] bg-white/[0.02] transition-all duration-500 hover:border-brand-blue/30"
               >
                 {/* Outer glow */}
                 <motion.div
@@ -481,7 +468,7 @@ export default function App() {
                 <div className="relative z-10">
                   {/* Badge */}
                   <div
-                    className="absolute left-0 top-6 z-20 bg-hidow-blue px-4 py-1.5 text-[9px] font-black uppercase tracking-[0.3em] text-black"
+                    className="absolute left-0 top-6 z-20 bg-brand-blue px-4 py-1.5 text-[9px] font-black uppercase tracking-[0.3em] text-black"
                     style={{ clipPath: 'polygon(0 0, 100% 0, 94% 100%, 0 100%)' }}
                   >
                     {product.badge}
@@ -490,7 +477,7 @@ export default function App() {
                   {/* Image */}
                   <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-white/[0.04] to-transparent">
                     <motion.div
-                      className="absolute left-0 top-0 z-10 h-[2px] bg-gradient-to-r from-hidow-blue via-impact-cyan to-hidow-blue"
+                      className="absolute left-0 top-0 z-10 h-[2px] bg-gradient-to-r from-brand-blue via-impact-cyan to-brand-blue"
                       initial={{ width: '0%' }}
                       variants={{ hover: { width: '100%' } }}
                       transition={{ duration: 0.5 }}
@@ -502,19 +489,19 @@ export default function App() {
                       variants={{ hover: { scale: 1.08 } }}
                       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     />
-                    <div className="absolute bottom-0 right-0 h-12 w-12 border-b-2 border-r-2 border-white/[0.06] transition-colors duration-500 group-hover:border-hidow-blue/40" />
+                    <div className="absolute bottom-0 right-0 h-12 w-12 border-b-2 border-r-2 border-white/[0.06] transition-colors duration-500 group-hover:border-brand-blue/40" />
                   </div>
 
                   {/* Content */}
                   <div className="p-6">
                     <div className="absolute left-6 right-6 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
-                    <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-hidow-blue/70 mb-2">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-brand-blue/70 mb-2">
                       {product.category}
                     </p>
                     <h3 className="text-lg font-black">{product.name}</h3>
                     <div className="mt-4 flex items-end justify-between">
-                      <p className="text-2xl font-black text-hidow-blue">{product.price}</p>
-                      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 group-hover:text-hidow-blue">
+                      <p className="text-2xl font-black text-brand-blue">{product.price}</p>
+                      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 group-hover:text-brand-blue">
                         Explore
                         <ChevronRight size={12} />
                       </span>
@@ -532,23 +519,23 @@ export default function App() {
       ═══════════════════════════════════════════ */}
       <section id="product-videos" className="border-t border-white/10 bg-black px-6 py-20">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-hidow-blue">Explore Impact Labs</p>
+          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-brand-blue">Explore Impact Labs</p>
           <h2 className="mb-10 text-3xl font-black sm:text-5xl">Meet your next recovery routine.</h2>
           <div className="grid gap-8 lg:grid-cols-2">
             <article className="overflow-hidden border border-white/15 bg-zinc-950">
               <video controls playsInline preload="metadata" poster="/assets/images/massage-gun-preview.jpg" className="aspect-video w-full bg-black" aria-label="Impact Labs massage gun promotional video"><source src="/videos/massage-gun.mp4" type="video/mp4"/><a href="/videos/massage-gun.mp4">Watch massage gun video</a></video>
-              <div className="p-6"><h3 className="text-2xl font-bold">Percussion recovery.</h3><p className="mt-3 leading-relaxed text-white/60">Explore our massage gun, then visit our Orlando stand to try it for yourself.</p><a href="/catalog.html" className="mt-5 inline-block font-bold text-hidow-blue">Explore massage guns →</a></div>
+              <div className="p-6"><h3 className="text-2xl font-bold">Percussion recovery.</h3><p className="mt-3 leading-relaxed text-white/60">Explore our massage gun, then visit our Orlando stand to try it for yourself.</p><a href="/catalog.html" className="mt-5 inline-block font-bold text-brand-blue">Explore massage guns →</a></div>
             </article>
             <article className="overflow-hidden border border-white/15 bg-zinc-950">
               <video controls playsInline preload="metadata" poster="/assets/images/custom-insoles-preview.jpg" className="aspect-video w-full bg-black" aria-label="Impact Labs custom insoles promotional video"><source src="/videos/custom-insoles.mp4" type="video/mp4"/><a href="/videos/custom-insoles.mp4">Watch custom insoles video</a></video>
-              <div className="p-6"><h3 className="text-2xl font-bold">Custom insoles.</h3><p className="mt-3 leading-relaxed text-white/60">Visit our stand to learn about our custom insoles and see the available products.</p><p className="mt-3 text-sm text-white/50">Conceptual visualization. Actual insoles may differ.</p><a href="#location" className="mt-5 inline-block font-bold text-hidow-blue">Visit our Orlando stand →</a></div>
+              <div className="p-6"><h3 className="text-2xl font-bold">Custom insoles.</h3><p className="mt-3 leading-relaxed text-white/60">Visit our stand to learn about our custom insoles and see the available products.</p><p className="mt-3 text-sm text-white/50">Conceptual visualization. Actual insoles may differ.</p><a href="#location" className="mt-5 inline-block font-bold text-brand-blue">Visit our Orlando stand →</a></div>
             </article>
           </div>
         </div>
       </section>
       <section id="location" className="relative py-24 lg:py-32 px-6 overflow-hidden">
         <div className="absolute inset-0 bg-zinc-950" />
-        <div className="absolute -left-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 bg-hidow-blue/[0.05] blur-[120px] rounded-full" />
+        <div className="absolute -left-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 bg-brand-blue/[0.05] blur-[120px] rounded-full" />
 
         <div className="relative max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -560,37 +547,58 @@ export default function App() {
               transition={{ duration: 0.7 }}
             >
               <div className="flex items-center gap-3 mb-6">
-                <span className="h-px w-10 bg-hidow-blue" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-hidow-blue">
+                <span className="h-px w-10 bg-brand-blue" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-brand-blue">
                   Visit us
                 </span>
               </div>
 
               <h2 className="text-4xl lg:text-6xl font-black leading-[0.9] mb-8">
                 Experience it{' '}
-                <span className="italic bg-gradient-to-r from-hidow-blue to-impact-cyan bg-clip-text text-transparent">
+                <span className="italic bg-gradient-to-r from-brand-blue to-impact-cyan bg-clip-text text-transparent">
                   in person.
                 </span>
               </h2>
 
               <p className="text-base text-white/40 leading-relaxed mb-10 max-w-md">
-                Want to feel the difference before you buy? Visit our physical stand and get a free
-                product demo from our recovery specialists.
+                Want to feel the difference before you buy? Visit Impact Labs at The Florida Mall
+                and get a free product demo from our recovery specialists.
               </p>
 
               {/* Info cards */}
               <div className="space-y-4 mb-10">
-                <div className="flex items-start gap-4 p-5 border border-white/[0.06] bg-white/[0.02] transition-all duration-300 hover:border-hidow-blue/20">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-hidow-blue/30 text-hidow-blue">
+                <div className="flex items-start gap-4 p-5 border border-white/[0.06] bg-white/[0.02] transition-all duration-300 hover:border-brand-blue/20">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-brand-blue/30 text-brand-blue">
                     <MapPin size={18} />
                   </div>
                   <div>
-                    <h4 className="font-black text-sm">8001 S Orange Blossom Trl</h4>
-                    <p className="text-xs text-white/35 mt-1">Orlando, FL 32809 · United States</p>
+                    <h4 className="font-black text-sm">{LOCATION_NAME}</h4>
+                    <p className="text-xs text-white/35 mt-1">
+                      {ADDRESS_STREET}<br />
+                      {ADDRESS_CITY_LINE}
+                    </p>
+                    <a
+                      href={MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block text-xs text-brand-blue hover:underline"
+                    >
+                      Get directions
+                    </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-5 border border-white/[0.06] bg-white/[0.02] transition-all duration-300 hover:border-hidow-blue/20">
+                <div className="flex items-start gap-4 p-5 border border-white/[0.06] bg-white/[0.02] transition-all duration-300 hover:border-brand-blue/20">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 text-white/70">
+                    <Clock size={18} />
+                  </div>
+                  <div>
+                    <h4 className="font-black text-sm">Hours</h4>
+                    <p className="text-xs text-white/35 mt-1">{HOURS_NOTE}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-5 border border-white/[0.06] bg-white/[0.02] transition-all duration-300 hover:border-brand-blue/20">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-impact-cyan/30 text-impact-cyan">
                     <Award size={18} />
                   </div>
@@ -599,11 +607,40 @@ export default function App() {
                     <p className="text-xs text-white/35 mt-1">On-site technical support and immediate access to replacement parts.</p>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-4 p-5 border border-white/[0.06] bg-white/[0.02] transition-all duration-300 hover:border-brand-blue/20">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-brand-blue/30 text-brand-blue">
+                    <Mail size={18} />
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <h4 className="font-black text-sm">Contact</h4>
+                    <p>
+                      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-brand-blue hover:underline">
+                        WhatsApp {PHONE_DISPLAY}
+                      </a>
+                    </p>
+                    <p>
+                      <a href={`tel:${PHONE_E164}`} className="text-white/60 hover:text-brand-blue">
+                        Call {PHONE_DISPLAY}
+                      </a>
+                    </p>
+                    <p>
+                      <a href={`mailto:${EMAIL}`} className="text-white/60 hover:text-brand-blue">
+                        {EMAIL}
+                      </a>
+                    </p>
+                    <p>
+                      <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-brand-blue">
+                        Facebook
+                      </a>
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* WhatsApp CTA */}
               <a
-                href="https://wa.me/13213149491?text=Hi%2C%20I%20saw%20the%20Impact%20Labs%20page%20and%20would%20like%20more%20information%20about%20the%20massage%20gun."
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group/wa relative inline-flex items-center justify-center gap-2.5 overflow-hidden bg-[#25D366] px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_35px_rgba(37,211,102,0.3)]"
@@ -612,7 +649,7 @@ export default function App() {
                 <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] transition-transform duration-700 group-hover/wa:translate-x-[100%]" />
                 <span className="relative flex items-center gap-2">
                   <MessageCircle size={16} />
-                  Message us on WhatsApp
+                  WhatsApp {PHONE_DISPLAY}
                 </span>
               </a>
             </motion.div>
@@ -625,7 +662,7 @@ export default function App() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <div className="absolute -inset-8 bg-hidow-blue/[0.05] blur-[80px] rounded-full" />
+              <div className="absolute -inset-8 bg-brand-blue/[0.05] blur-[80px] rounded-full" />
 
               <div
                 className="relative overflow-hidden border border-white/[0.08] h-[500px] lg:h-[600px]"
@@ -633,15 +670,15 @@ export default function App() {
               >
                 <img
                   src="/impact-labs-stand.jpg"
-                  alt="Impact Labs Stand"
+                  alt="Impact Labs kiosk at The Florida Mall in Orlando"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-hidow-blue via-impact-cyan to-transparent" />
+                <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-brand-blue via-impact-cyan to-transparent" />
 
                 {/* Overlay text */}
                 <div className="absolute bottom-0 left-0 p-8 lg:p-10">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-hidow-blue mb-2">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-brand-blue mb-2">
                     Official Recovery Stand
                   </p>
                   <h3 className="text-2xl lg:text-3xl font-black leading-tight max-w-sm">
@@ -680,7 +717,7 @@ export default function App() {
             backgroundSize: '32px 32px',
           }}
         />
-        <div className="absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 bg-hidow-blue/[0.05] blur-[150px]" />
+        <div className="absolute left-1/2 top-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 bg-brand-blue/[0.05] blur-[150px]" />
 
         <div className="relative mx-auto max-w-3xl text-center">
           <motion.div
@@ -690,14 +727,14 @@ export default function App() {
             transition={{ duration: 0.7 }}
           >
             <div className="flex justify-center mb-8">
-              <div className="flex h-16 w-16 items-center justify-center border border-hidow-blue/30 text-hidow-blue">
+              <div className="flex h-16 w-16 items-center justify-center border border-brand-blue/30 text-brand-blue">
                 <Heart size={24} />
               </div>
             </div>
 
             <h2 className="text-3xl font-black sm:text-4xl lg:text-5xl leading-[0.95]">
               Your recovery{' '}
-              <span className="italic bg-gradient-to-r from-hidow-blue to-impact-cyan bg-clip-text text-transparent">
+              <span className="italic bg-gradient-to-r from-brand-blue to-impact-cyan bg-clip-text text-transparent">
                 starts now.
               </span>
             </h2>
@@ -710,7 +747,7 @@ export default function App() {
             <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
               <a
                 href="/catalog.html"
-                className="group/cta relative flex items-center justify-center gap-2 overflow-hidden bg-hidow-blue px-10 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,174,239,0.35)]"
+                className="group/cta relative flex items-center justify-center gap-2 overflow-hidden bg-brand-blue px-10 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,174,239,0.35)]"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 65%, 95% 100%, 0 100%)' }}
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] transition-transform duration-700 group-hover/cta:translate-x-[100%]" />
@@ -721,7 +758,7 @@ export default function App() {
               </a>
               <a
                 href="#location"
-                className="flex items-center justify-center gap-2 border border-white/15 px-10 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-all duration-300 hover:border-hidow-blue/40 hover:text-hidow-blue"
+                className="flex items-center justify-center gap-2 border border-white/15 px-10 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-all duration-300 hover:border-brand-blue/40 hover:text-brand-blue"
               >
                 Visit our stand
                 <MapPin size={14} />
@@ -734,16 +771,16 @@ export default function App() {
       <section id="warranty" className="scroll-mt-52 border-t border-white/10 bg-zinc-950 px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
           <div>
-            <ShieldCheck className="mb-6 text-hidow-blue" size={36} aria-hidden="true" />
-            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-hidow-blue">Here after your purchase</p>
+            <ShieldCheck className="mb-6 text-brand-blue" size={36} aria-hidden="true" />
+            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-blue">Here after your purchase</p>
             <h2 className="text-3xl font-black sm:text-5xl">Your device. Your warranty.</h2>
             <p className="mt-5 max-w-lg leading-relaxed text-white/60">Register your Impact Labs product through our warranty portal. Have your purchase details ready and follow the registration steps.</p>
             <p lang="es" className="mt-3 text-sm text-white/50">Registra tu producto y consulta la información de tu garantía en nuestro portal.</p>
           </div>
-          <div className="border border-hidow-blue/30 bg-hidow-blue/5 p-8 sm:p-10">
+          <div className="border border-brand-blue/30 bg-brand-blue/5 p-8 sm:p-10">
             <h3 className="text-xl font-bold">Keep your purchase details together.</h3>
             <p className="mt-4 text-sm leading-relaxed text-white/60">Use the registration form to submit your product and purchase information. Review the applicable warranty terms in the portal.</p>
-            <a href={WARRANTY_URL} className="mt-7 inline-flex items-center justify-center gap-3 bg-hidow-blue px-6 py-4 text-sm font-bold text-black transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hidow-blue">Register warranty <ArrowRight size={18} aria-hidden="true" /></a>
+            <a href={WARRANTY_URL} className="mt-7 inline-flex items-center justify-center gap-3 bg-brand-blue px-6 py-4 text-sm font-bold text-black transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">Register warranty <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
         </div>
       </section>
@@ -751,13 +788,13 @@ export default function App() {
         <div className="mx-auto max-w-7xl">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-xl">
-            <MessageCircle size={32} className="mb-6 text-hidow-blue" aria-hidden="true" />
-            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-hidow-blue">Your experience matters</p>
+            <MessageCircle size={32} className="mb-6 text-brand-blue" aria-hidden="true" />
+            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-blue">Your experience matters</p>
             <h2 className="text-3xl font-black sm:text-4xl">Tell us how we did.</h2>
             <p className="mt-5 leading-relaxed text-white/60">Tried a device or visited our Orlando stand? Share your experience with the Impact Labs team.</p>
             <p lang="es" className="mt-3 text-sm text-white/50">Cuéntanos cómo fue tu experiencia con nuestro producto o servicio.</p>
           </div>
-          <a href={`${WARRANTY_URL}/reviews`} className="inline-flex shrink-0 items-center justify-center gap-3 border border-hidow-blue px-8 py-4 font-bold text-hidow-blue transition hover:bg-hidow-blue hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hidow-blue">Leave a review <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href={`${WARRANTY_URL}/reviews`} className="inline-flex shrink-0 items-center justify-center gap-3 border border-brand-blue px-8 py-4 font-bold text-brand-blue transition hover:bg-brand-blue hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">Leave a review <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
         <CustomerReviews />
         </div>

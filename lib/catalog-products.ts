@@ -28,7 +28,7 @@ export const catalogProducts: CatalogProduct[] = [
   {
     id: 2,
     slug: 'pro-gun-mini-series',
-    title: 'Impact Labs Mini Relief',
+    title: 'Pro Gun Mini',
     price: 149.99,
     amazonUrl: 'https://www.amazon.com/s?k=impact+labs+mini+massage+gun',
     images: ['/assets/images/pro-gun-1.jpg'],
@@ -41,7 +41,7 @@ export const catalogProducts: CatalogProduct[] = [
   {
     id: 3,
     slug: 'hidow-xpd-12',
-    title: 'Tens xpd 12',
+    title: 'HiDow XPD 12',
     price: 399.99,
     amazonUrl: 'https://www.amazon.com/s?k=hidow+xpd+12',
     images: [
@@ -57,7 +57,7 @@ export const catalogProducts: CatalogProduct[] = [
   {
     id: 4,
     slug: 'hidow-xpds-18',
-    title: 'Tens xpds 18',
+    title: 'HiDow XPDS 18',
     price: 499.99,
     amazonUrl: 'https://www.amazon.com/s?k=hidow+xpds+18',
     images: [
@@ -65,7 +65,7 @@ export const catalogProducts: CatalogProduct[] = [
       '/assets/images/Tens-pad18-2.jpg',
       '/assets/images/Tens-pad18-3.jpg',
       '/assets/images/Tens-pad18-4.jpg',
-      '/assets/images/Tens-pad18-5.png',
+      '/assets/images/Tens-pad18-5.jpg',
     ],
     description:
       "The XPDS 18 is a standout in HiDow's wired lineup—powerful, versatile, and refreshingly easy to use. With 18 therapy modes (hello, microcurrent and trigger point) and 20 intensity levels, it gives you plenty of ways to fine-tune your recovery. Dual ports let you target multiple areas at once, each with its own settings.",
@@ -76,7 +76,7 @@ export const catalogProducts: CatalogProduct[] = [
   {
     id: 5,
     slug: 'hidow-spot',
-    title: 'Hidow spot',
+    title: 'HiDow Spot',
     price: 179.99,
     amazonUrl: 'https://www.amazon.com/s?k=hidow+spot',
     images: [

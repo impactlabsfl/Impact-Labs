@@ -1,7 +1,23 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
+      ],
+      "destination": "https://impactlabsfl.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
     { "source": "/catalog.html", "destination": "/catalog.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]

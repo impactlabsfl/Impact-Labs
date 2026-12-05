@@ -2,6 +2,7 @@ import React from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus, ExternalLink, Zap, Shield, Cpu, X, CreditCard, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { catalogProducts, type CatalogProduct } from '../lib/catalog-products';
+import SiteFooter from './SiteFooter';
 import { startStripeCheckout } from './lib/checkout';
 
 const categories = [
@@ -19,11 +20,11 @@ function formatUsd(amount: number) {
 function AnnouncementBar() {
   return (
     <div className="relative overflow-hidden bg-black py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.28em] text-white/80">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-hidow-blue/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-blue/20 to-transparent" />
       <span className="relative">
-        <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-hidow-blue animate-pulse" />
-        Professional recovery technology · Live demos at our Orlando stand
-        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-hidow-blue animate-pulse" />
+        <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-brand-blue animate-pulse" />
+        Impact Labs · The Florida Mall, Orlando · Live demos at our stand
+        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-brand-blue animate-pulse" />
       </span>
     </div>
   );
@@ -52,7 +53,7 @@ function SiteHeader({
           <a
             href="/catalog.html"
             onClick={onCatalogClick}
-            className={`md:hidden ${catalogActive ? 'text-hidow-blue' : 'transition-colors duration-300 hover:text-white'}`}
+            className={`md:hidden ${catalogActive ? 'text-brand-blue' : 'transition-colors duration-300 hover:text-white'}`}
           >
             Catalog
           </a>
@@ -63,7 +64,7 @@ function SiteHeader({
             <a
               href="/catalog.html"
               onClick={onCatalogClick}
-              className={catalogActive ? 'text-hidow-blue' : 'transition-colors duration-300 hover:text-white'}
+              className={catalogActive ? 'text-brand-blue' : 'transition-colors duration-300 hover:text-white'}
             >
               Catalog
             </a>
@@ -75,42 +76,13 @@ function SiteHeader({
         <a
           href="/catalog.html"
           onClick={onCatalogClick}
-          className="group relative overflow-hidden rounded-none bg-hidow-blue px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,174,239,0.4)]"
+          className="group relative overflow-hidden rounded-none bg-brand-blue px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,174,239,0.4)]"
           style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%)' }}
         >
           Shop Now
         </a>
       </div>
     </header>
-  );
-}
-
-/* ─── Site Footer ─── */
-function SiteFooter() {
-  return (
-    <footer className="relative border-t border-white/[0.06] bg-black px-6 py-16">
-      <div className="absolute inset-0 bg-gradient-to-t from-hidow-blue/[0.03] to-transparent" />
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row">
-        <a href="/" className="flex shrink-0 items-center">
-          <img
-            src="/assets/images/impact-labs-logo.png"
-            alt="Impact Labs Recovery & Wellness"
-            className="h-20 w-auto sm:h-24 md:h-28"
-          />
-        </a>
-        <p className="text-xs text-white/30 tracking-wider">
-          &copy; {new Date().getFullYear()} Impact Labs Recovery &amp; Wellness. All rights reserved.
-        </p>
-        <div className="flex gap-6 text-xs text-white/25">
-          <a href="#" className="transition-colors hover:text-hidow-blue">
-            Privacy
-          </a>
-          <a href="#" className="transition-colors hover:text-hidow-blue">
-            Terms
-          </a>
-        </div>
-      </div>
-    </footer>
   );
 }
 
@@ -147,13 +119,13 @@ function ProductCard({ product, index, isHero, onOpen }: ProductCardProps) {
 
       {/* Card body */}
       <div
-        className={`relative z-10 overflow-hidden border border-white/[0.06] bg-white/[0.02] transition-colors duration-500 group-hover:border-hidow-blue/30 group-hover:bg-white/[0.04] ${
+        className={`relative z-10 overflow-hidden border border-white/[0.06] bg-white/[0.02] transition-colors duration-500 group-hover:border-brand-blue/30 group-hover:bg-white/[0.04] ${
           isHero ? 'grid md:grid-cols-2' : ''
         }`}
       >
         {/* Badge */}
         {product.badge && (
-          <div className="absolute left-0 top-6 z-20 bg-hidow-blue px-4 py-1.5 text-[9px] font-black uppercase tracking-[0.3em] text-black"
+          <div className="absolute left-0 top-6 z-20 bg-brand-blue px-4 py-1.5 text-[9px] font-black uppercase tracking-[0.3em] text-black"
             style={{ clipPath: 'polygon(0 0, 100% 0, 94% 100%, 0 100%)' }}
           >
             {product.badge}
@@ -164,7 +136,7 @@ function ProductCard({ product, index, isHero, onOpen }: ProductCardProps) {
         <div className={`relative overflow-hidden bg-gradient-to-br from-white/[0.04] to-transparent ${isHero ? 'aspect-[4/3] md:aspect-auto' : 'aspect-[4/3]'}`}>
           {/* Animated top line */}
           <motion.div
-            className="absolute left-0 top-0 z-10 h-[2px] bg-gradient-to-r from-hidow-blue via-impact-cyan to-hidow-blue"
+            className="absolute left-0 top-0 z-10 h-[2px] bg-gradient-to-r from-brand-blue via-impact-cyan to-brand-blue"
             initial={{ width: '0%' }}
             variants={{ hover: { width: '100%' } }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -190,7 +162,7 @@ function ProductCard({ product, index, isHero, onOpen }: ProductCardProps) {
           />
 
           {/* Corner accent */}
-          <div className="absolute bottom-0 right-0 h-12 w-12 border-b-2 border-r-2 border-white/[0.06] transition-colors duration-500 group-hover:border-hidow-blue/40" />
+          <div className="absolute bottom-0 right-0 h-12 w-12 border-b-2 border-r-2 border-white/[0.06] transition-colors duration-500 group-hover:border-brand-blue/40" />
         </div>
 
         {/* Content */}
@@ -201,7 +173,7 @@ function ProductCard({ product, index, isHero, onOpen }: ProductCardProps) {
           )}
 
           <div className="mb-3 flex items-center gap-3">
-            <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-hidow-blue/70">
+            <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-brand-blue/70">
               {product.category === 'percussion' ? 'Percussion' : product.category === 'tens-ems' ? 'TENS/EMS' : 'Portable'}
             </span>
             <span className="h-px flex-1 bg-white/[0.06]" />
@@ -224,7 +196,7 @@ function ProductCard({ product, index, isHero, onOpen }: ProductCardProps) {
             <ul className={`mt-4 space-y-1.5 ${isHero ? '' : 'hidden md:block'}`}>
               {product.highlights.slice(0, isHero ? 3 : 2).map((item) => (
                 <li key={item} className="flex items-center gap-2 text-xs text-white/40">
-                  <span className="h-[3px] w-[3px] rounded-full bg-hidow-blue" />
+                  <span className="h-[3px] w-[3px] rounded-full bg-brand-blue" />
                   {item}
                 </li>
               ))}
@@ -233,11 +205,11 @@ function ProductCard({ product, index, isHero, onOpen }: ProductCardProps) {
 
           <div className={`flex items-end justify-between ${isHero ? 'mt-8' : 'mt-5'}`}>
             <p className={`font-black text-white ${isHero ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>
-              <span className="text-hidow-blue">{formatUsd(product.price)}</span>
+              <span className="text-brand-blue">{formatUsd(product.price)}</span>
             </p>
 
             <motion.span
-              className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 group-hover:text-hidow-blue"
+              className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors duration-300 group-hover:text-brand-blue"
               variants={{ hover: { x: 4 } }}
               transition={{ duration: 0.3 }}
             >
@@ -321,13 +293,13 @@ function QuickViewModal({
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Top accent line */}
-        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-hidow-blue to-transparent" />
+        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-brand-blue to-transparent" />
 
         {/* Close button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-6 z-20 flex h-10 w-10 items-center justify-center border border-white/10 text-white/50 transition-all duration-300 hover:border-hidow-blue/50 hover:text-hidow-blue hover:shadow-[0_0_20px_rgba(0,174,239,0.15)]"
+          className="absolute right-4 top-6 z-20 flex h-10 w-10 items-center justify-center border border-white/10 text-white/50 transition-all duration-300 hover:border-brand-blue/50 hover:text-brand-blue hover:shadow-[0_0_20px_rgba(0,174,239,0.15)]"
         >
           <X size={18} />
         </button>
@@ -349,7 +321,7 @@ function QuickViewModal({
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}
             >
-              <div className="absolute -inset-8 rounded-full bg-hidow-blue/5 blur-3xl" />
+              <div className="absolute -inset-8 rounded-full bg-brand-blue/5 blur-3xl" />
               <img
                 src={product.images[activeImageIndex]}
                 alt={product.title}
@@ -363,7 +335,7 @@ function QuickViewModal({
                 <button
                   type="button"
                   onClick={goToPreviousImage}
-                  className="flex h-9 w-9 items-center justify-center border border-white/10 text-white/50 transition-all hover:border-hidow-blue/50 hover:text-hidow-blue"
+                  className="flex h-9 w-9 items-center justify-center border border-white/10 text-white/50 transition-all hover:border-brand-blue/50 hover:text-brand-blue"
                 >
                   <ChevronLeft size={16} />
                 </button>
@@ -376,7 +348,7 @@ function QuickViewModal({
                       onClick={() => setActiveImageIndex(index)}
                       className={`h-14 w-14 overflow-hidden border p-1 transition-all duration-300 ${
                         index === activeImageIndex
-                          ? 'border-hidow-blue bg-hidow-blue/10 shadow-[0_0_15px_rgba(0,174,239,0.2)]'
+                          ? 'border-brand-blue bg-brand-blue/10 shadow-[0_0_15px_rgba(0,174,239,0.2)]'
                           : 'border-white/[0.08] hover:border-white/20'
                       }`}
                     >
@@ -388,7 +360,7 @@ function QuickViewModal({
                 <button
                   type="button"
                   onClick={goToNextImage}
-                  className="flex h-9 w-9 items-center justify-center border border-white/10 text-white/50 transition-all hover:border-hidow-blue/50 hover:text-hidow-blue"
+                  className="flex h-9 w-9 items-center justify-center border border-white/10 text-white/50 transition-all hover:border-brand-blue/50 hover:text-brand-blue"
                 >
                   <ChevronRight size={16} />
                 </button>
@@ -398,8 +370,8 @@ function QuickViewModal({
 
           {/* Info section */}
           <div className="flex flex-col justify-center border-l border-white/[0.06] p-8 lg:p-12">
-            <span className="mb-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-hidow-blue">
-              <span className="h-px w-6 bg-hidow-blue" />
+            <span className="mb-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-brand-blue">
+              <span className="h-px w-6 bg-brand-blue" />
               Impact Labs Recovery
             </span>
 
@@ -408,7 +380,7 @@ function QuickViewModal({
             </h2>
 
             <p className="mt-6 text-3xl font-black">
-              <span className="bg-gradient-to-r from-hidow-blue to-impact-cyan bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-brand-blue to-impact-cyan bg-clip-text text-transparent">
                 {formatUsd(product.price)}
               </span>
             </p>
@@ -425,7 +397,7 @@ function QuickViewModal({
                       key={item}
                       className="flex items-center gap-2.5 border border-white/[0.06] bg-white/[0.02] px-3 py-3 text-xs text-white/60"
                     >
-                      <span className="text-hidow-blue">{icons[i % 3]}</span>
+                      <span className="text-brand-blue">{icons[i % 3]}</span>
                       {item}
                     </div>
                   );
@@ -471,7 +443,7 @@ function QuickViewModal({
                 type="button"
                 onClick={handleStripeCheckout}
                 disabled={checkoutLoading}
-                className="group/btn relative flex w-full items-center justify-center gap-2.5 overflow-hidden bg-hidow-blue px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,174,239,0.35)] disabled:cursor-wait disabled:opacity-70"
+                className="group/btn relative flex w-full items-center justify-center gap-2.5 overflow-hidden bg-brand-blue px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,174,239,0.35)] disabled:cursor-wait disabled:opacity-70"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 65%, 95% 100%, 0 100%)' }}
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] transition-transform duration-700 group-hover/btn:translate-x-[100%]" />
@@ -493,7 +465,7 @@ function QuickViewModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex flex-1 items-center justify-center border border-white/15 px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-all duration-300 hover:border-hidow-blue/40 hover:text-hidow-blue"
+                  className="flex flex-1 items-center justify-center border border-white/15 px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60 transition-all duration-300 hover:border-brand-blue/40 hover:text-brand-blue"
                 >
                   Continue exploring
                 </button>
@@ -515,10 +487,10 @@ function CheckoutSuccessBanner({ onDismiss }: { onDismiss: () => void }) {
     <motion.div
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="border-b border-hidow-blue/30 bg-hidow-blue/10 px-6 py-4 text-center text-sm text-white/80"
+      className="border-b border-brand-blue/30 bg-brand-blue/10 px-6 py-4 text-center text-sm text-white/80"
       role="status"
     >
-      <span className="font-semibold text-hidow-blue">Thank you!</span> Your payment was received.
+      <span className="font-semibold text-brand-blue">Thank you!</span> Your payment was received.
       We&apos;ll confirm your order by email shortly.{' '}
       <button
         type="button"
@@ -593,7 +565,7 @@ export default function CatalogPage() {
     : catalogProducts.filter((p) => p.category === activeFilter);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white selection:bg-hidow-blue/30">
+    <div className="min-h-screen bg-zinc-950 text-white selection:bg-brand-blue/30">
       <SiteHeader catalogActive />
       {checkoutSuccess && (
         <CheckoutSuccessBanner onDismiss={() => setCheckoutSuccess(false)} />
@@ -610,11 +582,11 @@ export default function CatalogPage() {
               backgroundSize: '40px 40px',
             }}
           />
-          <div className="absolute -right-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-hidow-blue/[0.07] blur-[120px]" />
+          <div className="absolute -right-40 top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-brand-blue/[0.07] blur-[120px]" />
           <div className="absolute -left-40 bottom-0 h-[300px] w-[300px] rounded-full bg-impact-red/[0.05] blur-[100px]" />
 
           {/* Diagonal accent lines */}
-          <div className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-hidow-blue/20 to-transparent" style={{ left: '10%' }} />
+          <div className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-brand-blue/20 to-transparent" style={{ left: '10%' }} />
           <div className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-white/[0.04] to-transparent" style={{ left: '90%' }} />
 
           <div className="relative mx-auto max-w-7xl">
@@ -624,8 +596,8 @@ export default function CatalogPage() {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex items-center gap-3 mb-6">
-                <span className="h-px w-10 bg-hidow-blue" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-hidow-blue">
+                <span className="h-px w-10 bg-brand-blue" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-brand-blue">
                   Official catalog
                 </span>
               </div>
@@ -634,10 +606,10 @@ export default function CatalogPage() {
                 Recovery
                 <br />
                 <span className="relative inline-block">
-                  <span className="relative z-10 bg-gradient-to-r from-hidow-blue via-impact-cyan to-hidow-blue bg-clip-text text-transparent">
+                  <span className="relative z-10 bg-gradient-to-r from-brand-blue via-impact-cyan to-brand-blue bg-clip-text text-transparent">
                     without limits.
                   </span>
-                  <span className="absolute -bottom-1 left-0 h-[3px] w-full bg-gradient-to-r from-hidow-blue/60 to-transparent" />
+                  <span className="absolute -bottom-1 left-0 h-[3px] w-full bg-gradient-to-r from-brand-blue/60 to-transparent" />
                 </span>
               </h1>
 
@@ -648,7 +620,7 @@ export default function CatalogPage() {
 
               <div className="mt-8 flex items-center gap-8">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center border border-hidow-blue/30 text-hidow-blue">
+                  <span className="flex h-10 w-10 items-center justify-center border border-brand-blue/30 text-brand-blue">
                     <Zap size={16} />
                   </span>
                   <div>
@@ -691,7 +663,7 @@ export default function CatalogPage() {
                   onClick={() => setActiveFilter(cat.key)}
                   className={`relative px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] transition-all duration-300 ${
                     activeFilter === cat.key
-                      ? 'bg-hidow-blue text-black shadow-[0_0_20px_rgba(0,174,239,0.25)]'
+                      ? 'bg-brand-blue text-black shadow-[0_0_20px_rgba(0,174,239,0.25)]'
                       : 'border border-white/[0.08] text-white/40 hover:border-white/20 hover:text-white/70'
                   }`}
                   style={
@@ -742,7 +714,7 @@ export default function CatalogPage() {
               backgroundSize: '32px 32px',
             }}
           />
-          <div className="absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 bg-hidow-blue/[0.04] blur-[120px]" />
+          <div className="absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 bg-brand-blue/[0.04] blur-[120px]" />
 
           <div className="relative mx-auto max-w-3xl text-center">
             <motion.div
@@ -753,7 +725,7 @@ export default function CatalogPage() {
             >
               <h2 className="text-3xl font-black italic sm:text-4xl lg:text-5xl">
                 Committed to your{' '}
-                <span className="bg-gradient-to-r from-hidow-blue to-impact-cyan bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-brand-blue to-impact-cyan bg-clip-text text-transparent">
                   recovery
                 </span>
               </h2>
@@ -763,7 +735,7 @@ export default function CatalogPage() {
               </p>
               <a
                 href="/#location"
-                className="group/cta mt-10 inline-flex items-center gap-2 bg-white px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:bg-hidow-blue hover:shadow-[0_0_40px_rgba(0,174,239,0.3)]"
+                className="group/cta mt-10 inline-flex items-center gap-2 bg-white px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:bg-brand-blue hover:shadow-[0_0_40px_rgba(0,174,239,0.3)]"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 65%, 95% 100%, 0 100%)' }}
               >
                 Visit our stand
